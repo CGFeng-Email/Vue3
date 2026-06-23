@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    [v-cloak] {
+        display: none;
+    }
+</style>
+
+<body>
+    <div id="app"></div>
+</body>
+<template id="template">
+    <!-- v-cloak 配合 style的样式进行使用，如果加载时出现内容还没解析出来，展示的是原始编码就可以使用。等组件加载完成后，会自动删除v-cloak属性 -->
+    <div v-cloak>{{content}}</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                content: 'hello vue',
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

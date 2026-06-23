@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+<template id="template">
+    <input type="text" v-model.number="conter">
+
+    <!-- v-if 是惰性的，值为false时，标签不会被解析生成 -->
+    <!-- js 在使用逻辑判断时，会将string类型隐式转化成number类型，再进行判断 -->
+    <div v-if="conter >= 90">优秀</div>
+    <div v-else-if="conter >= 80">良好</div>
+    <div v-else-if="conter >= 60">普通</div>
+    <div v-else>不及格</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                conter: 0
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

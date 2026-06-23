@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<!-- 模板写法，不会被浏览器直接渲染，会被js识别加载再挂载到app里面 -->
+<template id="template">
+    <h2>{{counter}}</h2>
+    <button @click="deCrement">-1</button>
+    <button @click="inCrement">-+</button>
+</template>
+
+<script src="./js/vue.global.js"></script>
+<script>
+   
+    Vue.createApp({
+        data: () => {
+            return {
+                counter: 0
+            }
+        },
+        template: '#template', // document.querySelector
+        methods: {
+            deCrement() {
+                this.counter += 1;
+            },
+            inCrement() {
+                this.counter -= 1;
+            }
+        },
+    }).mount('#app');
+</script>
+
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    查询问题：<input type="text" v-model="keyword">
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                keyword: '',
+                nameObj: {
+                    name: 'kobe',
+                    age: 18
+                },
+                list: [
+                    {
+                        name: 'kobe',
+                        age: 18
+                    },
+                    {
+                        name: 'curry',
+                        age: 24
+                    }
+                ]
+            }
+        },
+        // watch:监听器 
+        watch: {
+            // key：需要监听的属性
+            // 类型：可以是 string|function|array|object
+            // newVlaue：变化后的新值
+            // oldVlaue：变化前的旧值
+            keyword(newVlaue, oldVlaue) {
+                console.log(newVlaue, oldVlaue);
+
+                // 一般在这里监听到值发生改变后，调用methods方法
+            },
+            // 监听属性内部属性
+            'nameObj.name': function (newValue, oldValue) {
+
+            },
+            // 深度监听
+            // 默认情况下只能监听到数据本身的改变，数据如果是个对象，内部属性的改变是无法监听到的
+            nameObj: {
+                handler: function (newValue, oldVlaue) {
+                    console.log('newValue:', newValue, 'oldVlaue:', oldVlaue);
+                },
+                deep: true, // 深度监听 
+                immediate: true // 立即执行 想要初始加载就先监听一次时
+            },
+            // 监听数组
+            list: {
+                handler: function (newVal, oldVal) {
+
+                },
+                deep: true
+            }
+        },
+        created() {
+            // 有返回值，调用这个返回值就会取消监听 resultWatch()
+            const resultWatch = this.$watch('nameObj', (newVal, oldVal) => {
+                // 这里的 this.keyword 可以直接获取到data里面的值
+            }, {
+                deep: true, // 深度监听
+                immediate: true // 立即执行
+            })
+
+            // 取消监听
+            resultWatch();
+        },
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

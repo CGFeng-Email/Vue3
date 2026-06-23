@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <div>{{fullName}}</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                first: 'hello',
+                last: 'vue'
+            }
+        },
+        // 计算属性
+        computed: {
+            // 完整写法：
+            // fullName: {
+            //     get: function () {
+            //         return this.first + ' ' + this.last;
+            //     },
+            //     set: function (newValue) {
+            //         当直接给fullName赋值的时候，这里的newValue就会接收到赋过来的值
+            //     }
+            // }
+
+            // getter写法：fullName: function () {} 
+            // 语法糖：fullName() {}
+            // 有缓存，多次调用不会重新计算
+            // 所依赖的data属性发生改变会自动重新计算
+
+            fullName() {
+                return this.first + ' ' + this.last;
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

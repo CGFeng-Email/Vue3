@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <h3>{{message}}</h3>
+    <!-- 表达式 -->
+    <div>{{counter * 10}}</div>
+    <!-- 结合方法-表达式 -->
+    <div>{{message.split(' ').reverse().join(' ')}}</div>
+    <!-- 调用methods函数 -->
+    <div>{{reverseFn()}}</div>
+    <!-- 三元运算符 -->
+    <div>{{true ? '哈哈':'嘻嘻'}}</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    Vue.createApp({
+        template: '#template',
+        data: () => {
+            return {
+                message: 'hello Vue',
+                counter: 10
+            }
+        },
+        methods: {
+            reverseFn() {
+                return this.message.split(' ').reverse().join(' ');
+            }
+        }
+    }).mount('#app');
+</script>
+
+</html>

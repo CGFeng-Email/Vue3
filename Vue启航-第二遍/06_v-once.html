@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+<template id="template">
+    <h2>每次都会渲染</h2>
+    <div>{{counter}}</div>
+    <h2>v-once 只会渲染一次，以及子组件都是只会渲染一次。某种场合可以起到提高新能的作用</h2>
+    <div v-once>{{counter}}</div>
+    <button @click="inCrement">+1</button>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                counter: 100
+            }
+        },
+        methods: {
+            inCrement() {
+                this.counter += 1;
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

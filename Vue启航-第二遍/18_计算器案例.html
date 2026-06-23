@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td,
+        th {
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+        }
+
+        .counter {
+            padding: 0 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+<template id="template">
+    <template v-if="list.length > 0">
+        <h3>书籍列表</h3>
+        <table>
+            <thead>
+                <th>序号</th>
+                <th>书籍</th>
+                <th>日期</th>
+                <th>价格</th>
+                <th>数量</th>
+                <th>操作</th>
+            </thead>
+            <tbody>
+                <tr v-for="(item, index) in list" :key="item.id">
+                    <td>{{index + 1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.time}}</td>
+                    <td>{{item.price}}</td>
+                    <td>
+                        <button :disabled="item.counter <= 1" @click="deCrement(index)">-</button>
+                        <span class="counter">{{item.counter}}</span>
+                        <button @click="inCrement(index)">+</button>
+                    </td>
+                    <td>
+                        <button @click="remover(index)">移除</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>书籍总价格为：￥{{totalPrice}}</h3>
+    </template>
+    <template v-else>
+        <h3>书籍为空！</h3>
+    </template>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                list: [
+                    {
+                        id: 1,
+                        name: '西游记',
+                        counter: 1,
+                        price: 10,
+                        time: '2026-04-08'
+                    },
+                    {
+                        id: 2,
+                        name: '红楼梦',
+                        counter: 1,
+                        price: 20,
+                        time: '2026-04-10'
+                    },
+                    {
+                        id: 3,
+                        name: '水浒传',
+                        counter: 1,
+                        price: 30,
+                        time: '2026-04-14'
+                    },
+                    {
+                        id: 4,
+                        name: '三国演义',
+                        counter: 1,
+                        price: 40,
+                        time: '2026-04-20'
+                    }
+                ]
+            }
+        },
+        computed: {
+            totalPrice() {
+                let price = null;
+                this.list.map(item => {
+                    price += item.price * item.counter;
+                })
+                return price;
+            }
+        },
+        methods: {
+            deCrement(index) {
+                this.list[index].counter--;
+            },
+            inCrement(index) {
+                this.list[index].counter++;
+            },
+            remover(index) {
+                this.list.splice(index, 1);
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

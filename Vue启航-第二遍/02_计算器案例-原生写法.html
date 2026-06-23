@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="counter">0</div>
+    <button class="increment">+1</button>
+    <button class="decrement">-1</button>
+</body>
+<script>
+    const counterEl = document.querySelector('.counter');
+    const incrementEl = document.querySelector('.increment');
+    const decrementEl = document.querySelector('.decrement');
+
+    let content = 0;
+    counterEl.innerHTML = content;
+
+    incrementEl.addEventListener('click', ()=> {
+        content+=1;
+        counterEl.innerHTML = content;
+    })
+
+    decrementEl.addEventListener('click', () => {
+         content-=1;
+        counterEl.innerHTML = content;
+    })
+</script>
+
+</html>

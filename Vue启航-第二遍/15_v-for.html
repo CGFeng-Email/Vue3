@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <h3>数组循环</h3>
+    <ul>
+        <!-- v-key：保证设置其是每个item的唯一性，起到提高运算速度，优化的效果 -->
+        <li v-for="(item,index) in list" v-key="index">{{index+1}}.{{item}}</li>
+    </ul>
+
+    <h3>对象循环</h3>
+    <ul>
+        <li v-for="(value,key,index) in obj">{{index+1}}.{{key}}:{{value}}</li>
+    </ul>
+
+    <h3>循环数字</h3> 
+    <ul>
+        <li v-for="(item,index) in 10">{{item}}</li>
+    </ul>
+
+    <h3>循环of可以替代in</h3>
+    <ul>
+        <li v-for="(item,index) of 10">{{item}}</li>
+    </ul>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                list: ['生菜', '芹菜', '白菜', '胡萝卜'],
+                obj: {
+                    name: 'kobe',
+                    age: 18,
+                    height: 1.88
+                }
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

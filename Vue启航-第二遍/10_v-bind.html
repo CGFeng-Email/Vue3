@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .red {
+            color: red;
+        }
+
+        .bold {
+            font-weight: 600;
+        }
+
+        .fontSize {
+            font-size: 24px;
+        }
+
+        .fontStyle {
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <img v-bind:src="src" alt="">
+    <a v-bind:href="link">百度</a>
+    <br>
+
+    <!-- 语法糖 -->
+    <img :src="src" alt="">
+    <a :href="link">百度</a>
+    <br>
+
+    <!-- 对象语法 -->
+    <div :class="{red: true}">对象语法</div>
+    <!-- 多个键值对 -->
+    <div :class="{red: true, bold: true}">多个键值对</div>
+    <!-- 默认的class 和 动态的class结合 -->
+    <div class="fontSize" :class="{red: true, bold: true}">默认的class 和 动态的class结合</div>
+    <!-- 将对象放进单独属性中，如data -->
+    <div :class="classObj">将对象放进单独属性中，如data</div>
+    <br>
+
+    <!-- 将返回的对象放进methods中 -->
+    <div :class="getClassObj()">将返回的对象放进methods中</div>
+    <br>
+
+    <!-- 将属性放进数组中 -->
+    <div :class="['red', 'blod', title, active ? 'fontStyle' : '', {dataId: active}]">将属性放进数组中</div>
+    <br>
+
+    <!-- style样式 -->
+    <div :style="{'font-size': 20 + 'px', fontWeight: '600', color: 'red'}">style样式</div>
+    <div :style="[{color: 'red', fontSize: '24px'}]">style样式数组语法</div>
+    <br>
+
+    <!-- 属性上绑定属性值，属性名 -->
+    <div :[name]="value">属性上绑定属性值，属性名</div>
+
+    <!-- 属性上绑定对象 -->
+    <div v-bind="keboObj">属性上绑定对象</div>
+    <!-- 语法糖-属性上绑定对象 -->
+    <div :="keboObj">语法糖-属性上绑定对象</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                src: 'https://avatars.githubusercontent.com/u/44657046?v=4&size=64',
+                link: 'https://www.baidu.com',
+                classObj: {
+                    red: true,
+                    bold: true
+                },
+                title: 'abc',
+                active: true,
+                dataId: 10,
+                name: 'kebe',
+                value: 10,
+                keboObj: {
+                    name: 'kobe',
+                    age: 18,
+                    height: 1.88
+                }
+            }
+        },
+        methods: {
+            getClassObj() {
+                return {
+                    red: true,
+                    bold: true
+                }
+            }
+        },
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

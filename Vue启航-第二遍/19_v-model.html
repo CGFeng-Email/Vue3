@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <h3>输入框</h3>
+    <input type="text" v-model="keyword">
+    <h3>同时绑定输入框的内容：{{keyword}}</h3>
+
+    <h3>留言框</h3>
+    <textarea name="textarea" v-model="textarea"></textarea>
+    <h3>同时绑定留言框的内容：{{textarea}}</h3>
+
+    <h3>复选框</h3>
+    <label for="agree">
+        <input id="agree" type="checkbox" v-model="agree"> 是否同意
+    </label>
+    <h3>同时绑定复选框的内容：{{agree}}</h3>
+
+    <h3>多选框</h3>
+    <label for="basketball">
+        <input id="basketball" type="checkbox" value="basketball" v-model="interest"> 篮球
+    </label>
+    <label for="football">
+        <input id="football" type="checkbox" value="football" v-model="interest"> 足球
+    </label>
+    <h3>同时绑定多选框内容：{{interest}}</h3>
+
+    <h3>单选框</h3>
+    <label for="radio">
+        <input type="radio" id="radio" value="man" v-model="sex"> 男
+    </label>
+    <label for="radio">
+        <input type="radio" id="radio" value="female" v-model="sex"> 女
+    </label>
+    <h3>同时绑定单选框的内容：{{sex}}</h3>
+
+    <h3>下拉选择</h3>
+    <!-- 想多选的话 select 加上属性: multiple，size="2": 控制显示长度 -->
+    <select v-model="fruits" multiple>
+        <option value="apple">苹果</option>
+        <option value="banana">香蕉</option>
+        <option value="orange">橘子</option>
+    </select>
+    <h3>同时绑定单选框的内容：{{fruits}}</h3>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                keyword: '',
+                textarea: '',
+                agree: false,
+                interest: [], // 注意多选框时，绑定的得是一个数组
+                sex: '',
+                fruits: '' // 可以传递默认值 apple
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

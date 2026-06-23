@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+<template id="template">
+    <!-- v-show 隐藏标签，在dom中会生成对应的标签元素，只是隐藏了而已 -->
+    <!-- 不可以和v-esle一起使用 -->
+    <!-- v-show 不支持在template标签上使用 -->
+    <div v-show="true">{{content}}</div>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                content: '<p style="color: red;">hello vue</p>'
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

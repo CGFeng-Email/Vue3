@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <!-- 当按下回车键时才会绑定 -->
+    <h3>回车修饰符</h3>
+    <input type="text" v-model.lazy="keyword">
+
+    <!-- number 修饰符  -->
+    <h3>number修饰符</h3>
+    <input type="text" v-model.number="counter">
+
+    <!-- 过滤用户输入的空白字符 -->
+    <input type="text" v-model.trim="text">
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data: () => {
+            return {
+                keyword: '',
+                counter: 0,
+                text: ''
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>

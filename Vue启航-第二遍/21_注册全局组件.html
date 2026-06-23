@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    [v-cloak] {
+        display: none;
+    }
+</style>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <!-- 使用组件 -->
+    <component-a></component-a>
+</template>
+
+<template id="component-a">
+    <h3>{{title}}</h3>
+    <div>{{desc}}</div>
+    <button @click="clickComponentBtn">点击</button>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const App = {
+        template: '#template',
+    }
+
+    const VueDl = Vue.createApp(App);
+    
+    // 注册组件 就算没有使用，但是注册了全局组件，打包时也会一并打包全局组件，会增加包的大小
+    VueDl.component('component-a', {
+        template: '#component-a',
+        data: () => {
+            return {
+                title: '我是组件A',
+                desc: 'hello component'
+            }
+        },
+        methods: {
+            clickComponentBtn() {
+                console.log('btn');
+            }
+        }
+    })
+
+    VueDl.mount('#app');
+</script>
+
+</html>
