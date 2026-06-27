@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    /* 进入动画 */
+    .transition-enter-from {
+        opacity: 0;
+    }
+
+    .transition-enter-to {
+        opacity: 1;
+    }
+
+    .transition-enter-active {
+        transition: opacity 2s ease;
+    }
+
+    /* 离开动画 */
+    .transition-leave-from {
+        opacity: 1;
+    }
+
+    .transition-leave-to {
+        opacity: 0;
+    }
+
+    .transition-leave-active {
+        transition: opacity 2s ease;
+    }
+</style>
+
+<body>
+    <div id="app"></div>
+</body>
+
+<template id="template">
+    <button @click="isShow">显示/隐藏</button>
+    <!-- 该组件内部的子组件只能有一个子组件 -->
+    <transition name="transition">
+        <h3 v-if="is">hello world</h3>
+    </transition>
+</template>
+
+<script src="./js/vue.global.js"></script>
+
+<script>
+    const app = {
+        template: '#template',
+        data() {
+            return {
+                is: true
+            }
+        },
+        methods: {
+            isShow() {
+                this.is = !this.is;
+            }
+        }
+    }
+
+    Vue.createApp(app).mount('#app');
+</script>
+
+</html>
