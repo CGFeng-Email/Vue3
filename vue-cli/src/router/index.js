@@ -1,3 +1,4 @@
+import { indexOf } from "lodash";
 import { createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 
 // 组件与路由的映射
@@ -41,6 +42,9 @@ const routes = [{
         }
     ]
 }, {
+    path: '/login',
+    component: () => import('../views/Login.vue')
+}, {
     path: '/:pathMatch(.*)',
     component: () => import('../views/NotFound.vue')
 }]
@@ -80,6 +84,35 @@ console.log('isHome', isHome);
 
 // 获取所有路由记录的数组
 const getRoutes = router.getRoutes();
-console.log('getRoutes',getRoutes);
+console.log('getRoutes', getRoutes);
+
+// 导航守卫
+/**
+ * 函数里面返回值问题
+ * return false 不进行跳转
+ * undfined 不写返回值 默认进行跳转
+ * return '/home' 指定跳转路径
+ * 对象 return {
+    path: '/home',
+    query: {
+        id: 10,
+        age: 18,
+        name: 'kobe'
+    }}
+ */
+
+/**
+ * 参数
+ * to: 要跳转过去的路由
+ * from: 从那个路由跳转过来的
+ */
+router.beforeEach((to, from) => {
+    if (to.path != '/login') {
+        const vueToken = window.localStorage.getItem('vueToken');
+        if (!vueToken) {
+            return '/login'
+        }
+    }
+})
 
 export default router

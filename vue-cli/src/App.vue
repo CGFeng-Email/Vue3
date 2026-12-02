@@ -175,6 +175,7 @@ import HooksLocalStorage from './components/HooksLocalStorage/index.vue';
 import Communication from './components/Communication/index.vue';
 import Plugins from './plugins/Index.vue';
 import Button from './components/Button';
+import Login from './views/Login.vue';
 
 // 异步组件函数
 import { defineAsyncComponent } from 'vue';
@@ -211,7 +212,7 @@ export default {
     HooksLocalStorage,
     Communication,
     Plugins,
-    Button
+    Button,
   },
   data: () => {
     return {
