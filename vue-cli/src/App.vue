@@ -147,6 +147,11 @@
         </keep-alive>
       </transition>
     </router-view>
+
+    <h3>Vuex状态管理</h3>
+    <Store></Store>
+    <h4>StoreSetup</h4>
+    <StoreSetup></StoreSetup>
   </div>
 </template>
 
@@ -175,7 +180,8 @@ import HooksLocalStorage from './components/HooksLocalStorage/index.vue';
 import Communication from './components/Communication/index.vue';
 import Plugins from './plugins/Index.vue';
 import Button from './components/Button';
-import Login from './views/Login.vue';
+import Store from './views/Store.vue';
+import StoreSetup from './views/StoreSetup.vue';
 
 // 异步组件函数
 import { defineAsyncComponent } from 'vue';
@@ -213,6 +219,8 @@ export default {
     Communication,
     Plugins,
     Button,
+    Store,
+    StoreSetup
   },
   data: () => {
     return {
